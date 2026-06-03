@@ -16,7 +16,9 @@ class SchemaMarkup extends Controller
 
         $html = '';
 
-        $html .= $this->getOrganizationSchema($settings);
+        if (!empty($settings['schema_org_name'])) {
+            $html .= $this->getOrganizationSchema($settings);
+        }
         $html .= $this->getWebsiteSchema($settings);
 
         if (isset($this->request->get['route']) && $this->request->get['route'] == 'product/product' && isset($this->request->get['product_id'])) {
@@ -36,11 +38,12 @@ class SchemaMarkup extends Controller
 
         $this->load->model('extension/schema_markup/module/schema_markup');
         $settings = $this->model_extension_schema_markup_module_schema_markup->getData();
-
+        
         if (empty($settings['schema_markup_status'])) {
             return;
         }
-
+            
+        $this->load->language('extension/schema_markup/module/schema_markup');
         $html = '';
 
         if (!empty($settings['schema_product_enable'])) {
@@ -61,10 +64,12 @@ class SchemaMarkup extends Controller
     {
         $this->load->model('extension/schema_markup/module/schema_markup');
         $settings = $this->model_extension_schema_markup_module_schema_markup->getData();
-
+        
         if (empty($settings['schema_markup_status'])) {
             return;
         }
+
+        $this->load->language('extension/schema_markup/module/schema_markup');
 
         if (!empty($settings['schema_site_breadcrumbs']) && !empty($data['breadcrumbs'])) {
             $output .= "\n" . $this->getBreadcrumbSchema($data['breadcrumbs']);
@@ -132,19 +137,24 @@ class SchemaMarkup extends Controller
 
     private function getWebsiteSchema($settings): string
     {
+        $current_lang = $this->config->get('config_language');
+
+        $site_url = !empty($settings['schema_site_url']) ? $settings['schema_site_url'] : $this->config->get('config_url');
+        $site_url = rtrim($site_url, '/') . '/';
+
         $schema = [
             "@context" => "https://schema.org",
             "@type" => "WebSite",
-            "url" => $settings['schema_site_url'] ?? '',
-            "name" => $settings['schema_site_name'] ?? '',
-            "inLanguage" => $settings['schema_site_lang'] ?? 'en-GB',
-            "description" => $settings['schema_site_desc'] ?? ''
+            "url" => $site_url,
+            "name" => !empty($settings['schema_site_name']) ? $settings['schema_site_name'] : $this->config->get('config_name'),
+            "inLanguage" => !empty($settings['schema_site_lang']) ? $settings['schema_site_lang'] : $current_lang,
+            "description" => !empty($settings['schema_site_desc']) ? $settings['schema_site_desc'] : $this->config->get('config_meta_description')
         ];
 
         if (!empty($settings['schema_site_search'])) {
             $schema["potentialAction"] = [
                 "@type" => "SearchAction",
-                "target" => ($settings['schema_site_url'] ?? '') . "/index.php?route=product/search&search={query}",
+                "target" => $site_url . "index.php?route=product/search&language=" . $current_lang . "&search={query}",
                 "query-input" => "required name=query"
             ];
         }
@@ -157,22 +167,28 @@ class SchemaMarkup extends Controller
         $list = [];
         $i = 1;
 
+        $module_home = $this->language->get('text_schema_home');
+        
+        if (!$module_home || $module_home === 'text_schema_home') {
+            $module_home = 'Home';
+        }
+
         foreach ($breadcrumbs as $crumb) {
             $raw = $crumb['text'] ?? '';
+            
             $name = trim(strip_tags($raw));
-            $item = $crumb['href'];
+            $item = $crumb['href'] ?? '';
 
-            if ($name === '' && str_contains($raw, 'fa-home')) {
-                $name = 'Home';
+            if ($name === '' || str_contains($raw, 'fa-home') || $raw === 'text_home') {
+                $name = $module_home;
 
                 if (str_contains($item, 'route=common/home')) {
                     $item = strtok($item, '?');
                 }
             }
 
-            // Absolute fallback (paranoia mode)
             if ($name === '') {
-                $name = 'Home';
+                $name = $module_home;
             }
 
             $list[] = [
