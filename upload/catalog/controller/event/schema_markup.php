@@ -232,10 +232,15 @@ class SchemaMarkup extends Controller
                 "@type" => "Brand",
                 "name" => $data['manufacturer']
             ];
+        } elseif (!empty($settings['schema_org_name'])) {
+            $schema['brand'] = [
+                "@type" => "Brand",
+                "name" => $settings['schema_org_name']
+            ];
         } else {
             $schema['brand'] = [
                 "@type" => "Brand",
-                "name" => $settings['schema_org_name'] ?? $this->config->get('config_name')
+                "name" => $this->config->get('config_name')
             ];
         }
 
@@ -260,8 +265,8 @@ class SchemaMarkup extends Controller
             "itemCondition" => "https://schema.org/NewCondition",
             "seller" => [
                 "@type" => "Organization",
-                "name" => $settings['schema_org_name'] ?? $this->config->get('config_name'),
-                "url" => $settings['schema_site_url'] ?? ''
+                "name" => !empty($settings['schema_org_name']) ? $settings['schema_org_name'] : $this->config->get('config_name'),
+                "url" => !empty($settings['schema_site_url']) ? $settings['schema_site_url'] : $this->config->get('config_url')
             ]
         ];
 
