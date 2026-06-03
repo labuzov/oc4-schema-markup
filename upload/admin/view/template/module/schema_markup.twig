@@ -1,0 +1,246 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-schema" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ cancel }}" data-bs-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    {% if error_warning %}
+      <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_warning }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endif %}
+    {% if success %}
+      <div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> {{ success }}
+         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endif %}
+
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-code"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form action="{{ action }}" method="post" id="form-schema">
+
+          <ul class="nav nav-tabs">
+            <li class="nav-item"><a href="#tab-general" data-bs-toggle="tab" class="nav-link active">{{ tab_general }}</a></li>
+            <li class="nav-item"><a href="#tab-org" data-bs-toggle="tab" class="nav-link">{{ tab_organization }}</a></li>
+            <li class="nav-item"><a href="#tab-web" data-bs-toggle="tab" class="nav-link">{{ tab_website }}</a></li>
+            <li class="nav-item"><a href="#tab-prod" data-bs-toggle="tab" class="nav-link">{{ tab_product }}</a></li>
+          </ul>
+
+          <div class="tab-content mt-3">
+
+            <div id="tab-general" class="tab-pane fade show active">
+               <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_markup_status" value="1" class="form-check-input" {% if schema_markup_status %}checked{% endif %}/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-org" class="tab-pane fade">
+            <hr>
+            <h4 class="mt-4">{{ text_organization }}</h4>
+            <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_name }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_name" value="{{ schema_org_name }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_email }}</label>
+                 <div class="col-sm-10"><input type="text" name="schema_org_email" value="{{ schema_org_email }}" class="form-control" placeholder="The default organization email"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_phone }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_phone" value="{{ schema_org_phone }}" class="form-control" placeholder="The default organization telephone"/></div>
+               </div>
+               <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_logo }}</label>
+                 <div class="col-sm-10"><input type="text" name="schema_org_logo" value="{{ schema_org_logo }}" class="form-control" placeholder="Logo URL"/></div>
+              </div>
+              <hr>
+              <h4 class="mt-4">{{ text_contact_point }}</h4>
+              <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_cp_email }}</label>
+                 <div class="col-sm-10"><input type="text" name="schema_cp_email" value="{{ schema_cp_email }}" class="form-control" placeholder="Specific email for Schema ContactPoint"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_cp_phone }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_cp_phone" value="{{ schema_cp_phone }}" class="form-control" placeholder="Specific telephone for Schema ContactPoint"/></div>
+               </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_cp_area_served }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_cp_area_served" value="{{ schema_cp_area_served }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_cp_available_language }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_cp_available_language" value="{{ schema_cp_available_language }}" class="form-control"/></div>
+              </div>
+              <hr>
+              <h4 class="mt-4">{{ text_address }}</h4>
+              <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_address }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_street" value="{{ schema_org_street }}" class="form-control" placeholder="Street Address"/></div>
+              </div>
+               <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_locality }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_locality" value="{{ schema_org_locality }}" class="form-control" placeholder="City / Locality"/></div>
+              </div>
+              <div class="mb-3 row">
+                 <label class="col-sm-2 col-form-label">{{ entry_region }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_region" value="{{ schema_org_region }}" class="form-control" placeholder="Region / County"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_postcode }}</label>
+                 <div class="col-sm-10"><input type="text" name="schema_org_postcode" value="{{ schema_org_postcode }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_country }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_country" value="{{ schema_org_country }}" class="form-control"/></div>
+              </div>
+               <hr>
+               <h4 class="mt-4">{{ text_founding }}</h4>
+               <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_founding }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_founding" value="{{ schema_org_founding }}" class="form-control" placeholder="YYYY"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_founder }}</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_founder" value="{{ schema_org_founder }}" class="form-control"/></div>
+              </div>
+              
+              <hr>
+               <h4 class="mt-4">{{ text_same_as }}</h4>
+               <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Facebook</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_facebook" value="{{ schema_org_facebook }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Instagram</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_instagram" value="{{ schema_org_instagram }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">X / Twitter URL</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_x" value="{{ schema_org_x }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Bluesky</label>
+                 <div class="col-sm-10"><input type="text" name="schema_org_bluesky" value="{{ schema_org_bluesky }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Extra sameAs Links</label>
+                <div class="col-sm-10"><textarea name="schema_org_sameas_extra" rows="3" class="form-control" placeholder="One per line">{{ schema_org_sameas_extra }}</textarea></div>
+               </div>
+               <hr>
+               <h4 class="mt-4">{{ text_twitter_card }}</h4>
+               <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Twitter Handle (@)</label>
+                <div class="col-sm-10"><input type="text" name="schema_org_twitter_handle" value="{{ schema_org_twitter_handle }}" placeholder="@MyStore" class="form-control"/></div>
+              </div>
+              </div>
+
+            <div id="tab-web" class="tab-pane fade">
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Website Name</label>
+                <div class="col-sm-10"><input type="text" name="schema_site_name" value="{{ schema_site_name }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Website URL</label>
+                <div class="col-sm-10"><input type="text" name="schema_site_url" value="{{ schema_site_url }}" class="form-control"/></div>
+              </div>
+               <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Language Code</label>
+                <div class="col-sm-10"><input type="text" name="schema_site_lang" value="{{ schema_site_lang|default('en-GB') }}" class="form-control"/></div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">Description</label>
+                 <div class="col-sm-10"><textarea name="schema_site_desc" rows="3" class="form-control">{{ schema_site_desc }}</textarea></div>
+              </div>
+              <hr>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_search }}</label>
+                <div class="col-sm-10">
+                   <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_site_search" value="1" class="form-check-input" {% if schema_site_search %}checked{% endif %}/>
+                  </div>
+                </div>
+              </div>
+               <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_breadcrumbs }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_site_breadcrumbs" value="1" class="form-check-input" {% if schema_site_breadcrumbs %}checked{% endif %}/>
+                   </div>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_enable_og }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_site_enable_og" value="1" class="form-check-input" {% if schema_site_enable_og %}checked{% endif %}/>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_enable_twitter }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_site_enable_twitter" value="1" class="form-check-input" {% if schema_site_enable_twitter %}checked{% endif %}/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-prod" class="tab-pane fade">
+              <div class="mb-3 row">
+                 <label class="col-sm-2 col-form-label">{{ entry_product_schema }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_product_enable" value="1" class="form-check-input" {% if schema_product_enable %}checked{% endif %}/>
+                   </div>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-2 col-form-label">{{ entry_product_rating }}</label>
+                <div class="col-sm-10">
+                   <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_product_rating" value="1" class="form-check-input" {% if schema_product_rating %}checked{% endif %}/>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                 <label class="col-sm-2 col-form-label">{{ entry_product_reviews }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch">
+                    <input type="checkbox" name="schema_product_reviews" value="1" class="form-check-input" {% if schema_product_reviews %}checked{% endif %}/>
+                   </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}
